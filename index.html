@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Marwan Abudaif — software engineer at METI and Computer Engineering senior at AUC. Two shipped geospatial platforms, a solo-built Laravel + Next.js client portal, and real-time netcode. Graduating December 2026.">
+<meta name="description" content="Marwan Abudaif — software engineer at METI and Computer Engineering senior at AUC. Two shipped geospatial platforms, a solo-built Laravel + Next.js client portal, and real-time netcode. Three hackathon and competition placings in 2026. Graduating December 2026.">
 <title>Marwan Abudaif</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,8 +77,8 @@ body{
 a{color:inherit}
 :focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:2px}
 
-.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--signal);color:#0A1518;padding:10px 16px;font-family:var(--f-mono);font-size:12px}
-.skip:focus{left:8px;top:8px}
+.skip{position:absolute;left:8px;top:-200px;z-index:99;background:var(--signal);color:#0A1518;padding:10px 16px;font-family:var(--f-mono);font-size:12px}
+.skip:focus{top:8px}
 
 /* ── tick rail: the chart's latitude scale ───────────────────── */
 .rail{
@@ -151,6 +151,11 @@ h1 .sur{display:block; color:var(--signal)}
   border:1px solid var(--rule); margin-top:44px; background:var(--surface)}
 .fact{padding:16px 18px; border-inline-start:1px solid var(--rule)}
 .fact:first-child{border-inline-start:0}
+.awards{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.awards li{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid var(--rule);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.awards li b{color:var(--signal);font-weight:600}
+.awards li small{color:var(--text-dim);font-size:10.5px}
+[dir="rtl"] .awards li{font-family:var(--f-ar);letter-spacing:0}
 .fact dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--text-faint);margin-bottom:6px}
 .fact dd{margin:0;font-family:var(--f-display);font-weight:600;font-size:15px;line-height:1.3}
@@ -421,6 +426,11 @@ footer{margin-inline-start:var(--rail);border-top:1px solid var(--rule-soft);
     <div class="fact"><dt data-ar="العمل الفردي">Solo build</dt><dd data-ar="بوابة MVS &lt;small&gt;مهندس وحيد، لارافيل + Next.js&lt;/small&gt;">MVS Client Portal<small>Sole engineer, Laravel + Next.js</small></dd></div>
     <div class="fact"><dt data-ar="التصريح">Authorization</dt><dd data-ar="مصر + إقامة إماراتية &lt;small&gt;سوقان دون رعاية تأشيرة&lt;/small&gt;">Egypt + UAE residency<small>Two markets, no sponsorship</small></dd></div>
   </dl>
+  <ul class="awards" aria-label="Awards">
+    <li data-ar="&lt;b&gt;المركز الثاني&lt;/b&gt; مسابقة DealRoom 2.0 لرأس المال المخاطر &lt;small&gt;ديسمبر ٢٠٢٦&lt;/small&gt;"><b>2nd</b> DealRoom 2.0 VC competition<small>Dec 2026</small></li>
+    <li data-ar="&lt;b&gt;المركز الثالث&lt;/b&gt; هاكاثون CSEA × MADS للذكاء الاصطناعي &lt;small&gt;نوفمبر ٢٠٢٦ · فريق من اثنين&lt;/small&gt;"><b>3rd</b> CSEA × MADS AI Hackathon<small>Nov 2026 · team of 2</small></li>
+    <li data-ar="&lt;b&gt;المركز الثاني&lt;/b&gt; CSEA AUC Game Jam &lt;small&gt;أكتوبر ٢٠٢٦ · مشاركة فردية&lt;/small&gt;"><b>2nd</b> CSEA AUC Game Jam<small>Oct 2026 · solo</small></li>
+  </ul>
 </section>
 
 <!-- ══════════════ LENS ══════════════ -->
@@ -570,11 +580,19 @@ footer{margin-inline-start:var(--rail);border-top:1px solid var(--rule-soft);
     </article>
 
     <article class="card" data-tags="ai" data-rank-ai="2" data-rank-backend="7">
-      <div class="card-top"><h3>TELOS II — Senior Thesis</h3><span class="card-kind work">Siemens-sponsored · team of 7 · lead</span></div>
+      <div class="card-top"><h3>TELOS II — Senior Thesis</h3><span class="card-kind work">Siemens-sponsored · team of 7</span></div>
       <p class="tag">FastAPI · Python · React · LLM evaluation · industry co-supervised</p>
-      <p>Measuring LLM sycophancy: can a recommendation adapt to evidence while resisting conversational pressure? The architecture's answer is that <b>the model renders but never decides</b> — action authority sits in a versioned, SHA-256-pinned YAML policy behind an independent decision guard, and the renderer gets a deep copy so it cannot mutate the decision.</p>
-      <p>Evaluation protocol is predeclared: <b class="fig">288 outputs</b> per model per domain, with parse failures counted rather than silently discarded and a runtime fallback treated as a delivered outcome, not an exclusion. The README states plainly what it is not.</p>
+      <p>Measuring LLM sycophancy: can a recommendation adapt to evidence while resisting conversational pressure? A <b>versioned, SHA-256-pinned deterministic policy</b> makes every decision behind an independent guard, and the model only writes the response. A failed check gets one retry, then falls back to an approved template.</p>
+      <p>Every model call goes through one Python gateway across <b class="fig">6 providers and 17 models</b>, with retries, a record/replay cache and a per-call cost ledger. <b class="fig">687 backend tests</b>. The study is pre-registered on OSF.</p>
       <div class="card-foot"><span class="yr">2026–</span></div>
+    </article>
+
+    <article class="card" data-tags="ai backend" data-rank-ai="3" data-rank-backend="4">
+      <div class="card-top"><h3>Receipts: AI Hackathon, 3rd place</h3><span class="card-kind">Team of 2</span></div>
+      <p class="tag">Python · FastAPI · LangGraph · Pydantic · SQLite · Docker Compose</p>
+      <p>A team of AI agents that takes a founder's brief through six phases toward a validated product, and recommends stopping when the evidence is weak. Third place at the CSEA × MADS AI Hackathon, Nov 2026.</p>
+      <p>The agents only draft. <b>Plain code decides every gate</b> by arithmetic against pass marks the founder locks with a SHA-256 hash before research starts, and nothing is published, sent, spent or signed without an explicit approval. <b class="fig">339 tests</b>. Designed and directed, with agentic coding as the event's format.</p>
+      <div class="card-foot"><span class="yr">2026</span></div>
     </article>
 
     <article class="card" data-tags="backend fullstack" data-rank-backend="1" data-rank-fullstack="1" data-rank-ai="6">
@@ -608,8 +626,8 @@ footer{margin-inline-start:var(--rail);border-top:1px solid var(--rule-soft);
 
     <article class="card" data-tags="embedded fullstack" data-rank-embedded="3" data-rank-fullstack="5" data-rank-rt="6">
       <div class="card-top"><h3>GymTrack</h3><span class="card-kind">Solo</span></div>
-      <p class="tag">SwiftUI · SwiftData · Swift Charts · zero dependencies</p>
-      <p>Rewritten from a Next.js PWA to <b class="fig">7.3k lines of native Swift</b> with no third-party packages at all. Personal records recognised on estimated 1RM, so heavier-for-fewer and lighter-for-more both count; kilograms are canonical in storage so switching units never rewrites history; unfinished sessions survive a force-quit and auto-close after twelve hours.</p>
+      <p class="tag">SwiftUI · SwiftData · watchOS · WidgetKit · zero dependencies</p>
+      <p>Rewritten from a Next.js PWA to <b class="fig">22k lines of native Swift</b> across the iPhone app, a watchOS companion, widgets and a Live Activity, with no third-party packages at all. Personal records recognised on estimated 1RM, so heavier-for-fewer and lighter-for-more both count; kilograms are canonical in storage so switching units never rewrites history; unfinished sessions survive a force-quit and auto-close after twelve hours.</p>
       <div class="card-foot"><a href="https://github.com/MarwanMoh11/Gymtrack" target="_blank" rel="noopener">GitHub ↗</a><span class="yr">2025–26</span></div>
     </article>
 
@@ -724,7 +742,7 @@ footer{margin-inline-start:var(--rail);border-top:1px solid var(--rule-soft);
     <div class="kit-g"><h3>AI &amp; infra</h3><ul>
       <li class="key">LLM evaluation design</li><li>Vertex AI · Gemini</li><li>Vector search</li><li>MCP tooling</li><li>PyTorch / GAN training</li><li>Docker</li><li>Bitbucket Pipelines</li><li>AWS</li></ul></div>
     <div class="kit-g"><h3>Education &amp; certification</h3><ul>
-      <li>AZ-900 Azure Fundamentals</li><li class="key">GPA 3.48 / 4.0 — AUC</li><li>Study abroad: UC3M Madrid</li></ul></div>
+      <li>AZ-900 Azure Fundamentals</li><li class="key">GPA 3.5 / 4.0 — AUC</li><li>Study abroad: UC3M Madrid</li></ul></div>
     <div class="kit-g"><h3>Spoken languages</h3><ul>
       <li class="key">Arabic — native</li><li class="key">English — fluent</li><li>Four bilingual EN/AR products shipped</li></ul></div>
   </div>
@@ -740,7 +758,7 @@ footer{margin-inline-start:var(--rail);border-top:1px solid var(--rule-soft);
   <div class="cta">
     <div>
       <div class="links">
-        <a href="mailto:MarwanMo11@aucegypt.edu">MarwanMo11@aucegypt.edu <small>Email</small></a>
+        <a href="mailto:marwanabudaif5@gmail.com">marwanabudaif5@gmail.com <small>Email</small></a>
         <a href="https://www.linkedin.com/in/marwan-abudaif-088567283/" target="_blank" rel="noopener">/in/marwan-abudaif <small>LinkedIn</small></a>
         <a href="https://github.com/MarwanMoh11" target="_blank" rel="noopener">MarwanMoh11 <small>GitHub</small></a>
         <a href="cv.pdf" target="_blank" rel="noopener" data-ar="cv.pdf &lt;small&gt;السيرة الذاتية — صفحة واحدة&lt;/small&gt;">cv.pdf <small>CV — one page</small></a>
@@ -755,7 +773,7 @@ footer{margin-inline-start:var(--rail);border-top:1px solid var(--rule-soft);
 
 <footer>
   <span>Marwan Abudaif — Cairo &amp; Abu Dhabi</span>
-  <span>Updated September 2026</span>
+  <span>Updated December 2026</span>
 </footer>
 
 <div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Command palette">
@@ -1374,7 +1392,7 @@ const CMDS = [
     t:"Lens — "+v, k:"lens filter role "+k, tag:"LENS",
     run:() => { applyLens(k); go("#projects"); }
   })),
-  {t:"Email Marwan", k:"contact mail reach hire", tag:"MAIL", run:() => location.href = "mailto:MarwanMo11@aucegypt.edu"}
+  {t:"Email Marwan", k:"contact mail reach hire", tag:"MAIL", run:() => location.href = "mailto:marwanabudaif5@gmail.com"}
 ];
 function go(sel){ $(sel).scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"}); }
 
